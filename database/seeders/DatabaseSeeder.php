@@ -15,9 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Call UserSeeder to create admin and regular users
+        // Call seeders in order
         $this->call([
             UserSeeder::class,
+            TagSeeder::class,
+            ProjectSeeder::class,
+            TaskSeeder::class,
+            CommentSeeder::class,
+            TaskTagSeeder::class,
         ]);
     }
 }
