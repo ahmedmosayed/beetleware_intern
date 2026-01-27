@@ -123,6 +123,23 @@ Import: `postman/SmartTasks.postman_collection.json`
 ![Add Tags](docs/screenshots/v1/add%20tags.PNG)
 ![Try Role](docs/screenshots/v1/try%20role.PNG)
 
+### V2 (Clean Architecture)
+
+![Get All Projects](docs/screenshots/v2/get%20all%20projects.PNG)
+![Get Single Project](docs/screenshots/v2/get%20single%20project.PNG)
+![Create Project](docs/screenshots/v2/create%20project.PNG)
+![Update Project](docs/screenshots/v2/update%20project.PNG)
+![Get All Tasks](docs/screenshots/v2/get%20all%20tasks.PNG)
+![Get Single Task](docs/screenshots/v2/get%20single%20task.PNG)
+![Create Task](docs/screenshots/v2/create%20task.PNG)
+![Update Task](docs/screenshots/v2/update%20task.PNG)
+![Change Status](docs/screenshots/v2/change%20status.PNG)
+![Delete Task](docs/screenshots/v2/delete%20task.PNG)
+![Get All Comments](docs/screenshots/v2/get%20all%20comments.PNG)
+![Create Comment](docs/screenshots/v2/create%20comment.PNG)
+![Get All Tags](docs/screenshots/v2/get%20all%20tags.PNG)
+![Create Tag](docs/screenshots/v2/create%20tag.PNG)
+
 ---
 
 ## API Versions
