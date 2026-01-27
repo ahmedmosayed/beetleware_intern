@@ -35,3 +35,34 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::post('tasks/{taskId}/tags/attach', [\App\Http\Controllers\Api\V1\TagController::class, 'attachToTask']);
     Route::post('tasks/{taskId}/tags/{tagId}/detach', [\App\Http\Controllers\Api\V1\TagController::class, 'detachFromTask']);
 });
+
+// ==================== API V2 (CLEAN ARCHITECTURE) ====================
+Route::prefix('v2')->middleware('auth:sanctum')->group(function () {
+    // Projects
+    Route::apiResource('projects', \App\Http\Controllers\Api\V2\ProjectController::class);
+    Route::post('projects/{id}/archive', [\App\Http\Controllers\Api\V2\ProjectController::class, 'archive']);
+
+    // Tasks
+    Route::prefix('projects/{projectId}/tasks')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\V2\TaskController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\Api\V2\TaskController::class, 'store']);
+        Route::get('{taskId}', [\App\Http\Controllers\Api\V2\TaskController::class, 'show']);
+        Route::put('{taskId}', [\App\Http\Controllers\Api\V2\TaskController::class, 'update']);
+        Route::delete('{taskId}', [\App\Http\Controllers\Api\V2\TaskController::class, 'destroy']);
+        Route::post('{taskId}/change-status', [\App\Http\Controllers\Api\V2\TaskController::class, 'changeStatus']);
+    });
+
+    // Comments
+    Route::prefix('projects/{projectId}/tasks/{taskId}/comments')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\V2\CommentController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\Api\V2\CommentController::class, 'store']);
+        Route::get('{commentId}', [\App\Http\Controllers\Api\V2\CommentController::class, 'show']);
+        Route::put('{commentId}', [\App\Http\Controllers\Api\V2\CommentController::class, 'update']);
+        Route::delete('{commentId}', [\App\Http\Controllers\Api\V2\CommentController::class, 'destroy']);
+    });
+
+    // Tags
+    Route::apiResource('tags', \App\Http\Controllers\Api\V2\TagController::class);
+    Route::post('tasks/{taskId}/tags/attach', [\App\Http\Controllers\Api\V2\TagController::class, 'attachToTask']);
+    Route::post('tasks/{taskId}/tags/{tagId}/detach', [\App\Http\Controllers\Api\V2\TagController::class, 'detachFromTask']);
+});
