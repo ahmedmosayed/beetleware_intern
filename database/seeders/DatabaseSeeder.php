@@ -23,6 +23,14 @@ class DatabaseSeeder extends Seeder
             TaskSeeder::class,
             CommentSeeder::class,
             TaskTagSeeder::class,
+
+            // School seeders
+            \Database\Seeders\SchoolAdminSeeder::class,
+            \Database\Seeders\SchoolStudentSeeder::class,
+            \Database\Seeders\SchoolCourseSeeder::class,
+            \Database\Seeders\SchoolEnrollmentSeeder::class,
+            \Database\Seeders\SchoolGradeSeeder::class,
+            \Database\Seeders\SchoolAttendanceSeeder::class,
         ]);
     }
 }

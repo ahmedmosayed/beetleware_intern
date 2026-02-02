@@ -13,41 +13,73 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Create admin user
-        User::create([
+        $roles = \DB::table('roles')->pluck('id', 'name');
+
+        User::updateOrCreate([
+            'email' => 'admin@example.com'
+        ], [
             'name' => 'Admin User',
-            'email' => 'admin@example.com',
             'password' => bcrypt('password123'),
-            'role' => 'admin',
+            'role_id' => $roles['admin'] ?? null,
         ]);
 
-        // Create regular users
-        User::create([
+        // Create regular users (students)
+        User::updateOrCreate([
+            'email' => 'john@example.com'
+        ], [
             'name' => 'John Doe',
-            'email' => 'john@example.com',
             'password' => bcrypt('password123'),
-            'role' => 'user',
+            'role_id' => $roles['student'] ?? null,
         ]);
 
-        User::create([
+        User::updateOrCreate([
+            'email' => 'jane@example.com'
+        ], [
             'name' => 'Jane Smith',
-            'email' => 'jane@example.com',
             'password' => bcrypt('password123'),
-            'role' => 'user',
+            'role_id' => $roles['student'] ?? null,
         ]);
 
-        User::create([
+        User::updateOrCreate([
+            'email' => 'ahmed@example.com'
+        ], [
             'name' => 'Ahmed Hassan',
-            'email' => 'ahmed@example.com',
             'password' => bcrypt('password123'),
-            'role' => 'user',
+            'role_id' => $roles['student'] ?? null,
         ]);
 
         // Create additional admin (optional)
-        User::create([
+        User::updateOrCreate([
+            'email' => 'admin2@example.com'
+        ], [
             'name' => 'Admin User 2',
-            'email' => 'admin2@example.com',
             'password' => bcrypt('password123'),
-            'role' => 'admin',
+            'role_id' => $roles['admin'] ?? null,
+        ]);
+
+        // Create some plain "user" accounts
+        User::updateOrCreate([
+            'email' => 'user1@example.com'
+        ], [
+            'name' => 'User One',
+            'password' => bcrypt('password123'),
+            'role_id' => $roles['user'] ?? null,
+        ]);
+
+        User::updateOrCreate([
+            'email' => 'user2@example.com'
+        ], [
+            'name' => 'User Two',
+            'password' => bcrypt('password123'),
+            'role_id' => $roles['user'] ?? null,
+        ]);
+
+        User::updateOrCreate([
+            'email' => 'user3@example.com'
+        ], [
+            'name' => 'User Three',
+            'password' => bcrypt('password123'),
+            'role_id' => $roles['user'] ?? null,
         ]);
     }
 }

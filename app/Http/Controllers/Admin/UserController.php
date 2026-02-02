@@ -35,6 +35,16 @@ class UserController extends Controller
     {
         $validated = $request->validated();
 
+        // Map role name to role_id
+        if (!empty($validated['role'])) {
+            $validated['role_id'] = \App\Models\Role::where('name', $validated['role'])->value('id');
+            unset($validated['role']);
+        }
+
+        if (!empty($validated['password'])) {
+            $validated['password'] = bcrypt($validated['password']);
+        }
+
         User::create($validated);
 
         return redirect()->route('admin.users.index')
@@ -56,9 +66,17 @@ class UserController extends Controller
     {
         $validated = $request->validated();
 
+        // Map role name to role_id
+        if (!empty($validated['role'])) {
+            $validated['role_id'] = \App\Models\Role::where('name', $validated['role'])->value('id');
+            unset($validated['role']);
+        }
+
         // If password is not provided, remove it from the update
         if (empty($validated['password'])) {
             unset($validated['password']);
+        } else {
+            $validated['password'] = bcrypt($validated['password']);
         }
 
         $user->update($validated);
@@ -90,8 +108,11 @@ class UserController extends Controller
     public function dashboard(): View
     {
         $totalUsers = User::count();
-        $adminCount = User::where('role', 'admin')->count();
-        $userCount = User::where('role', 'user')->count();
+        $adminId = \App\Models\Role::where('name', 'admin')->value('id');
+        $studentId = \App\Models\Role::where('name', 'student')->value('id');
+
+        $adminCount = User::where('role_id', $adminId)->count();
+        $userCount = User::where('role_id', $studentId)->count();
 
         return view('admin.dashboard', compact('totalUsers', 'adminCount', 'userCount'));
     }

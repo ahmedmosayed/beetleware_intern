@@ -52,8 +52,9 @@
                         <label for="role" class="form-label">Role</label>
                         <select class="form-select @error('role') is-invalid @enderror" id="role" name="role" required>
                             <option value="">Select a role</option>
-                            <option value="user" {{ old('role', $user->role) === 'user' ? 'selected' : '' }}>User</option>
-                            <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Admin</option>
+                            <option value="student" {{ old('role', $user->role_name) === 'student' ? 'selected' : '' }}>Student</option>
+                            <option value="user" {{ old('role', $user->role_name) === 'user' ? 'selected' : '' }}>User</option>
+                            <option value="admin" {{ old('role', $user->role_name) === 'admin' ? 'selected' : '' }}>Admin</option>
                         </select>
                         @error('role')
                             <div class="invalid-feedback">{{ $message }}</div>

@@ -160,3 +160,102 @@ php artisan serve
 ```
 
 Test: admin@example.com / password123
+
+---
+
+# School Management
+
+This repository also includes a School Management API (under `/api/v1/school`) with the following features:
+
+- Students (CRUD, soft deletes)
+- Courses (CRUD)
+- Enrollments (assign/remove)
+- Grades (admin CRUD, student view)
+- Attendance (check-in/out, logs, filters)
+- Unified API response format using `ApiResponseTrait`
+
+**Postman Collection:** Import `postman/school.postman_collection.json` for a ready-to-use collection.
+
+## Endpoints
+
+```
+# Auth (public)
+POST   /v1/school/auth/register
+POST   /v1/school/auth/login
+POST   /v1/school/auth/logout   (requires auth)
+
+# Student (student role)
+GET    /v1/school/student/me
+GET    /v1/school/student/courses
+POST   /v1/school/student/attendance/check-in
+POST   /v1/school/student/attendance/check-out
+GET    /v1/school/student/attendance/history
+GET    /v1/school/student/grades
+
+# Admin (requires admin middleware)
+
+# Students
+GET    /v1/school/admin/students
+GET    /v1/school/admin/students/{id}
+POST   /v1/school/admin/students
+PUT    /v1/school/admin/students/{id}
+DELETE /v1/school/admin/students/{id}
+POST   /v1/school/admin/students/{id}/restore
+
+# Courses
+GET    /v1/school/admin/courses
+GET    /v1/school/admin/courses/{id}
+POST   /v1/school/admin/courses
+PUT    /v1/school/admin/courses/{id}
+DELETE /v1/school/admin/courses/{id}
+
+# Enrollments
+POST   /v1/school/admin/enrollments
+DELETE /v1/school/admin/enrollments/{id}
+
+# Grades
+GET    /v1/school/admin/grades
+POST   /v1/school/admin/grades
+PUT    /v1/school/admin/grades/{id}
+DELETE /v1/school/admin/grades/{id}
+
+# Attendance
+GET    /v1/school/admin/attendance
+GET    /v1/school/admin/attendance/student/{studentId}
+```
+
+---
+
+## Screenshots — School 🔍
+
+![Auth](docs/screenshots/school/auth.PNG)
+![Create Student](docs/screenshots/school/create%20student.PNG)
+![List Students](docs/screenshots/school/list%20student.PNG)
+![Update Student](docs/screenshots/school/update%20student.PNG)
+![Delete Student](docs/screenshots/school/delete%20student.PNG)
+![Restore Student](docs/screenshots/school/restore%20student.PNG)
+
+![Create Course](docs/screenshots/school/create%20course.PNG)
+![List Courses](docs/screenshots/school/list%20of%20course.PNG)
+![Update Course](docs/screenshots/school/update%20course.PNG)
+![Enrollment](docs/screenshots/school/enrollment%20course.PNG)
+![View Course Enrolled](docs/screenshots/school/view%20course%20enrolled.PNG)
+
+![Add Grades](docs/screenshots/school/add%20grades%20to%20student.PNG)
+![View Grades](docs/screenshots/school/view%20grades.PNG)
+![Student Profile](docs/screenshots/school/get%20profile%20student.PNG)
+
+---
+
+### Seed demo data
+
+Run these seeders to populate demo school data:
+
+```bash
+php artisan db:seed --class=\Database\Seeders\SchoolAdminSeeder
+php artisan db:seed --class=\Database\Seeders\SchoolStudentSeeder
+php artisan db:seed --class=\Database\Seeders\SchoolCourseSeeder
+php artisan db:seed --class=\Database\Seeders\SchoolEnrollmentSeeder
+php artisan db:seed --class=\Database\Seeders\SchoolGradeSeeder
+php artisan db:seed --class=\Database\Seeders\SchoolAttendanceSeeder
+```

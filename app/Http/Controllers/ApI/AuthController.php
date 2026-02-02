@@ -21,11 +21,13 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
+        $roleId = \App\Models\Role::where('name', 'user')->value('id');
+
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'role' => 'user',
+            'role_id' => $roleId,
         ]);
 
         $token = $user->createToken('api-token')->plainTextToken;
@@ -36,7 +38,7 @@ class AuthController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                'role' => $user->role,
+                'role' => $user->role_name,
             ],
             'token' => $token,
         ], 201);
@@ -70,7 +72,7 @@ class AuthController extends Controller
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
-                    'role' => $user->role,
+                    'role' => $user->role_name,
                 ],
                 'token' => $token,
             ]);
@@ -104,7 +106,7 @@ class AuthController extends Controller
                 'id' => $request->user()->id,
                 'name' => $request->user()->name,
                 'email' => $request->user()->email,
-                'role' => $request->user()->role,
+                'role' => $request->user()->role_name,
                 'created_at' => $request->user()->created_at,
             ],
         ]);
